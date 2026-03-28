@@ -2,12 +2,13 @@ const Koa = require('koa');
 const KoaRouter = require('@koa/router');
 const { koaBody } = require('koa-body');
 const serve = require('koa-static');
+const path = require('path');
 
 const app = new Koa();
 const router = new KoaRouter();
 
 // 静态文件服务 - 优先于路由
-app.use(serve('./static'));
+app.use(serve(`${path.resolve(__dirname, '..')}/static`));
 
 // 中间件
 app.use(koaBody());
@@ -21,9 +22,9 @@ app.use(async (ctx, next) => {
 });
 
 // 路由
-router.get('/', (ctx) => {
-  ctx.body = 'Hello, Koa Server!';
-});
+// router.get('/', (ctx) => {
+//   ctx.body = 'Hello, Koa Server!';
+// });
 
 router.get('/api/health', (ctx) => {
   ctx.body = { status: 'ok', timestamp: new Date().toISOString() };
