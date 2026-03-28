@@ -1,0 +1,22 @@
+{
+  "name": "demoserver",
+  "version": "1.0.0",
+  "description": "Koa Node.js Server",
+  "main": "src/index.js",
+  "scripts": {
+    "start:prod": "node src/index.js",
+    "start": "PORT=8888 nodemon src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@koa/router": "^15.4.0",
+    "koa": "^3.2.0",
+    "koa-body": "^7.0.1",
+    "koa-static": "^5.0.0"
+  }
+}
